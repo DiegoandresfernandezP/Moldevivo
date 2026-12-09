@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "actualizado": "2026-11-22",
+  "actualizado": "2026-12-09",
   "productos": [
     {
       "id": "D-1794625612959",
@@ -1060,7 +1060,7 @@
       "video": "",
       "descripcion": "",
       "medidas": "8cm",
-      "disponible": false,
+      "disponible": true,
       "materiales": [
         {
           "nombre": "PLA",
@@ -1080,7 +1080,12 @@
           ]
         }
       ],
-      "disponibles": []
+      "disponibles": [
+        {
+          "material": "PLA",
+          "color": "baige"
+        }
+      ]
     },
     {
       "id": "D-1795398143651",
@@ -1135,7 +1140,7 @@
       "video": "",
       "descripcion": "",
       "medidas": "",
-      "disponible": false,
+      "disponible": true,
       "materiales": [
         {
           "nombre": "PLA",
@@ -1155,7 +1160,12 @@
           ]
         }
       ],
-      "disponibles": []
+      "disponibles": [
+        {
+          "material": "PLA",
+          "color": "beage"
+        }
+      ]
     },
     {
       "id": "D-1795398864393",
@@ -1427,6 +1437,45 @@
         "img/tren-de-navidad-2.webp",
         "img/tren-de-navidad-3.webp",
         "img/tren-de-navidad-4.webp"
+      ],
+      "video": "",
+      "descripcion": "",
+      "medidas": "",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        }
+      ],
+      "disponibles": []
+    },
+    {
+      "id": "D-1795826836084",
+      "nombre": "Abanico de mano Alas de Mariposa",
+      "categoria": "accesorio",
+      "precio": 30000,
+      "foto": "img/abanico-de-mano-alas-de-mariposa-1.webp",
+      "fotos": [
+        "img/abanico-de-mano-alas-de-mariposa-1.webp",
+        "img/abanico-de-mano-alas-de-mariposa-2.webp",
+        "img/abanico-de-mano-alas-de-mariposa-3.webp",
+        "img/abanico-de-mano-alas-de-mariposa-4.webp",
+        "img/abanico-de-mano-alas-de-mariposa-5.webp",
+        "img/abanico-de-mano-alas-de-mariposa-6.webp"
       ],
       "video": "",
       "descripcion": "",
