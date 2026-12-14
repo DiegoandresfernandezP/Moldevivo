@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "actualizado": "2026-12-09",
+  "actualizado": "2026-12-14",
   "productos": [
     {
       "id": "D-1794625612959",
@@ -1482,6 +1482,52 @@
       "medidas": "",
       "disponible": false,
       "materiales": [
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        }
+      ],
+      "disponibles": []
+    },
+    {
+      "id": "D-1797281561970",
+      "nombre": "Tablero perforado SKADIS de alta densidad",
+      "categoria": "Oficina",
+      "precio": 35000,
+      "foto": "img/tablero-perforado-skadis-de-alta-densidad-1.webp",
+      "fotos": [
+        "img/tablero-perforado-skadis-de-alta-densidad-1.webp",
+        "img/tablero-perforado-skadis-de-alta-densidad-2.webp",
+        "img/tablero-perforado-skadis-de-alta-densidad-3.webp",
+        "img/tablero-perforado-skadis-de-alta-densidad-4.webp",
+        "img/tablero-perforado-skadis-de-alta-densidad-5.webp",
+        "img/tablero-perforado-skadis-de-alta-densidad-6.webp"
+      ],
+      "video": "",
+      "descripcion": "",
+      "medidas": "240cm x 240cm",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PETG",
+          "colores": [
+            "purpura",
+            "rojo brillante"
+          ]
+        },
         {
           "nombre": "PLA",
           "colores": [
