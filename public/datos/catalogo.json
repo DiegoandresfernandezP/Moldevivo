@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-15",
   "productos": [
     {
       "id": "D-1794625612959",
@@ -1693,6 +1693,190 @@
       "medidas": "",
       "disponible": false,
       "materiales": [],
+      "disponibles": []
+    },
+    {
+      "id": "D-1797301507463",
+      "nombre": "Calendario Heracles",
+      "categoria": "oficina",
+      "precio": 84000,
+      "foto": "img/calendario-heracles-1.webp",
+      "fotos": [
+        "img/calendario-heracles-1.webp",
+        "img/calendario-heracles-2.webp",
+        "img/calendario-heracles-3.webp",
+        "img/calendario-heracles-4.webp",
+        "img/calendario-heracles-5.webp",
+        "img/calendario-heracles-6.webp"
+      ],
+      "video": "",
+      "descripcion": "El Calendario Heracles es un elegante calendario de escritorio impreso en 3D, diseñado para aportar estructura, claridad y una presencia visual sorprendentemente fuerte a cualquier espacio de trabajo. Con sus paneles verticales limpios, botones de contraste audaces y un lenguaje de diseño atemporal, convierte algo tan brutalmente ordinario como verificar la fecha en un pequeño ritual diario. Civil",
+      "medidas": "",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PETG",
+          "colores": [
+            "purpura",
+            "rojo brillante"
+          ]
+        },
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        }
+      ],
+      "disponibles": []
+    },
+    {
+      "id": "D-1797341729091",
+      "nombre": "Calendario base  corta",
+      "categoria": "oficina",
+      "precio": 20000,
+      "foto": "img/calendario-base-corta-1.webp",
+      "fotos": [
+        "img/calendario-base-corta-1.webp",
+        "img/calendario-base-corta-2.webp",
+        "img/calendario-base-corta-3.webp",
+        "img/calendario-base-corta-4.webp"
+      ],
+      "video": "",
+      "descripcion": "",
+      "medidas": "ancho 10 cm alto 11 cm",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PETG",
+          "colores": [
+            "purpura",
+            "rojo brillante"
+          ]
+        },
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        }
+      ],
+      "disponibles": []
+    },
+    {
+      "id": "D-1797344786014",
+      "nombre": "Calendario base  larga",
+      "categoria": "oficina",
+      "precio": 20000,
+      "foto": "img/calendario-base-larga-1.webp",
+      "fotos": [
+        "img/calendario-base-larga-1.webp",
+        "img/calendario-base-larga-2.webp",
+        "img/calendario-base-larga-3.webp",
+        "img/calendario-base-larga-4.webp",
+        "img/calendario-base-larga-5.webp"
+      ],
+      "video": "",
+      "descripcion": "El set incluye ocho piezas. El panel se inserta en la base, y los marcos se colocan sobre las superficies elevadas. Montaje sin pegamento, tornillos ni imanes.",
+      "medidas": "ancho 10cm, alto 11cm",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PETG",
+          "colores": [
+            "purpura",
+            "rojo brillante"
+          ]
+        },
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        }
+      ],
+      "disponibles": []
+    },
+    {
+      "id": "D-1797347128866",
+      "nombre": "Calendario colgante",
+      "categoria": "oficina",
+      "precio": 60000,
+      "foto": "img/calendario-colgante-1.webp",
+      "fotos": [
+        "img/calendario-colgante-1.webp",
+        "img/calendario-colgante-2.webp",
+        "img/calendario-colgante-3.webp"
+      ],
+      "video": "",
+      "descripcion": "",
+      "medidas": "",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PETG",
+          "colores": [
+            "purpura",
+            "rojo brillante"
+          ]
+        },
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        },
+        {
+          "nombre": "PLA+",
+          "colores": [
+            "Blanco"
+          ]
+        }
+      ],
       "disponibles": []
     }
   ]
