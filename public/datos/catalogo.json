@@ -793,7 +793,7 @@
     {
       "id": "D-1795389466670",
       "nombre": "El Grinch - Tarjeta Kit Navideña",
-      "categoria": "",
+      "categoria": "navidad",
       "precio": 26000,
       "foto": "img/el-grinch-tarjeta-kit-navidena-1.webp",
       "fotos": [
@@ -902,7 +902,7 @@
     {
       "id": "D-1795391758025",
       "nombre": "Esquina de puerta / Marco de puerta Grinch Ho Ho Ho",
-      "categoria": "",
+      "categoria": "navidad",
       "precio": 20000,
       "foto": "img/esquina-de-puerta-marco-de-puerta-grinch-ho-ho-ho-1.webp",
       "fotos": [
@@ -1519,6 +1519,136 @@
       "video": "",
       "descripcion": "",
       "medidas": "240cm x 240cm",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PETG",
+          "colores": [
+            "purpura",
+            "rojo brillante"
+          ]
+        },
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        }
+      ],
+      "disponibles": []
+    },
+    {
+      "id": "D-1797291311144",
+      "nombre": "soportes tablero perforado",
+      "categoria": "oficina",
+      "precio": 12000,
+      "foto": "img/soportes-tablero-perforado-1.webp",
+      "fotos": [
+        "img/soportes-tablero-perforado-1.webp",
+        "img/soportes-tablero-perforado-2.webp"
+      ],
+      "video": "",
+      "descripcion": "5 mm de altura de base posiciona el tablero de orificios más cerca de la pared. Coincide con el espaciado utilizado por el sistema de montaje en pared IKEA SKADIS.",
+      "medidas": "",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PETG",
+          "colores": [
+            "purpura",
+            "rojo brillante"
+          ]
+        },
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        }
+      ],
+      "disponibles": []
+    },
+    {
+      "id": "D-1797291595516",
+      "nombre": "soportes tablero perforado 2cm",
+      "categoria": "oficina",
+      "precio": 15000,
+      "foto": "img/soportes-tablero-perforado-2cm-1.webp",
+      "fotos": [
+        "img/soportes-tablero-perforado-2cm-1.webp",
+        "img/soportes-tablero-perforado-2cm-2.webp"
+      ],
+      "video": "",
+      "descripcion": "",
+      "medidas": "2cm distancia a pared",
+      "disponible": false,
+      "materiales": [
+        {
+          "nombre": "PETG",
+          "colores": [
+            "purpura",
+            "rojo brillante"
+          ]
+        },
+        {
+          "nombre": "PLA",
+          "colores": [
+            "Pupura",
+            "verde",
+            "Rojo",
+            "Azul",
+            "beige",
+            "café",
+            "blue luminos",
+            "negro",
+            "madera",
+            "gris",
+            "azul",
+            "amarillo"
+          ]
+        }
+      ],
+      "disponibles": []
+    },
+    {
+      "id": "D-1797301194991",
+      "nombre": "Calendario Retro",
+      "categoria": "Oficina",
+      "precio": 62000,
+      "foto": "img/calendario-retro-1.webp",
+      "fotos": [
+        "img/calendario-retro-1.webp",
+        "img/calendario-retro-2.webp",
+        "img/calendario-retro-3.webp",
+        "img/calendario-retro-4.webp",
+        "img/calendario-retro-5.webp",
+        "img/calendario-retro-6.webp"
+      ],
+      "video": "",
+      "descripcion": "\"Calendario Retro – audaz, icónico y refrescantemente analógico. Este calendario de escritorio perpetuo abandona la fatiga de la pantalla y devuelve la satisfacción táctil a su agenda.\n\nFije su fecha con un simple movimiento: simplemente coloque los elegantes anillos marcadores en el día, el número y el mes. Sin actualizaciones de software, sin baterías, sin tonterías. Simplemente satisfacción",
+      "medidas": "",
       "disponible": false,
       "materiales": [
         {
