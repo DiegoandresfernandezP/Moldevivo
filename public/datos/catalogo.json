@@ -1677,6 +1677,23 @@
         }
       ],
       "disponibles": []
+    },
+    {
+      "id": "C-1797306103372",
+      "nombre": "Oficina",
+      "categoria": "Promos del mes",
+      "precio": 45000,
+      "foto": "img/soportes-tablero-perforado-2cm-1.webp",
+      "fotos": [
+        "img/soportes-tablero-perforado-2cm-1.webp",
+        "img/tablero-perforado-skadis-de-alta-densidad-1.webp"
+      ],
+      "video": "",
+      "descripcion": "Incluye: 1 × soportes tablero perforado 2cm, 1 × Tablero perforado SKADIS de alta densidad.",
+      "medidas": "",
+      "disponible": false,
+      "materiales": [],
+      "disponibles": []
     }
   ]
 }
