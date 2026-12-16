@@ -34,6 +34,8 @@
       var n = texto(m && m.nombre, 30);
       return n ? { nombre: n, precio: Math.round(numero(m.precio, 0, 10000000, 0)) } : null;
     }).filter(Boolean);
+    var pla = mats.filter(function (m) { return norm(m.nombre) === 'pla'; });
+    if (pla.length) mats = pla;
     var fotos = (Array.isArray(p.fotos) ? p.fotos : (p.foto ? [p.foto] : [])).slice(0, 6).filter(function (f) {
       return typeof f === 'string' && /^img\/[a-z0-9._-]{1,80}\.(jpe?g|png|webp)$/i.test(f);
     });
@@ -62,7 +64,6 @@
     var cuerpo = h('div', { class: 'cuerpo' }, [h('h4', { text: p.nombre }), h('p', { class: 'precio', text: textoPrecio(p) })]);
     var det = [];
     if (p.medidas) det.push('Medidas: ' + p.medidas);
-    if (p.materiales.length) det.push('Materiales: ' + p.materiales.map(function (m) { return m.nombre; }).join(', '));
     if (det.length) cuerpo.appendChild(h('p', { class: 'det', text: det.join('. ') + '.' }));
     if (p.descripcion) cuerpo.appendChild(h('p', { class: 'desc', text: p.descripcion }));
     cuerpo.appendChild(h('span', { class: 'estado-ficha' + (p.disponible ? ' ok' : ''), text: p.disponible ? 'Disponible' : 'Se imprime a pedido' }));
@@ -75,7 +76,7 @@
     var tel = telefono(cfg.whatsapp), sitio = window.location.host || 'moldevivo';
     doc.textContent = '';
     var mk = h('span', { class: 'm', 'data-capas': '14', 'data-variante': 'boquilla', role: 'img', 'aria-label': 'Símbolo de Molde Vivo' });
-    var portada = h('header', { class: 'portada' }, [mk, h('h2', { text: cat ? 'Colección ' + cat : 'Catálogo' }), h('p', { class: 'sub', text: 'Molde Vivo. Hecho en capas, hecho para ti.' }), h('p', { class: 'dato', text: 'Figuras y piezas impresas en 3D, en el material y el color que elijas.' })]);
+    var portada = h('header', { class: 'portada' }, [mk, h('h2', { text: cat ? 'Colección ' + cat : 'Catálogo' }), h('p', { class: 'sub', text: 'Molde Vivo. Hecho en capas, hecho para ti.' }), h('p', { class: 'dato', text: 'Figuras y piezas impresas en 3D, en el color que elijas.' })]);
     if (tel) portada.appendChild(h('p', { class: 'dato', text: 'Pedidos por WhatsApp: ' + tel }));
     if (window.location.host) portada.appendChild(h('p', { class: 'dato', text: 'Catálogo completo en ' + sitio }));
     if (fecha) portada.appendChild(h('p', { class: 'dato', text: 'Actualizado: ' + fecha }));

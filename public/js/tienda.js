@@ -71,6 +71,9 @@
       var cols = (Array.isArray(m.colores) ? m.colores : []).slice(0, 16).map(function (c) { return texto(c, 30); }).filter(Boolean);
       return { nombre: n, colores: cols, precio: Math.round(numero(m && m.precio, 0, 10000000, 0)) };
     }).filter(Boolean);
+    /* En la página solo se ofrece PLA. Los demás materiales se manejan en la app. */
+    var pla = mats.filter(function (m) { return norm(m.nombre) === 'pla'; });
+    if (pla.length) mats = pla;
     var fotos = (Array.isArray(p.fotos) ? p.fotos : (p.foto ? [p.foto] : [])).slice(0, 6).filter(function (f) {
       return typeof f === 'string' && /^img\/[a-z0-9._-]{1,80}\.(jpe?g|png|webp)$/i.test(f);
     });
@@ -99,7 +102,9 @@
       if (!raw || !/^MV-\d{6}-[A-HJ-NP-Z2-9]{3}$/.test(raw.codigo) || !Array.isArray(raw.items)) return;
       raw.items.slice(0, 50).forEach(function (it) {
         if (!it || !porId[it.id]) return;
-        items.push({ id: it.id, material: texto(it.material, 30), color: texto(it.color, 30), nota: texto(it.nota, 200), cantidad: Math.round(numero(it.cantidad, 1, 99, 1)) });
+        var ms = porId[it.id].materiales, mat = texto(it.material, 30);
+        if (ms.length && !ms.some(function (m) { return m.nombre === mat; })) mat = ms[0].nombre;
+        items.push({ id: it.id, material: mat, color: texto(it.color, 30), nota: texto(it.nota, 200), cantidad: Math.round(numero(it.cantidad, 1, 99, 1)) });
       });
       if (items.length) pedido = { codigo: raw.codigo, items: items };
     } catch (e) { /* sin almacenamiento: el pedido vive solo en esta visita */ }
@@ -257,10 +262,10 @@
     for (i = 0; i < nCols; i++) { cols.push(h('div', { class: 'col' })); g.appendChild(cols[i]); }
     lista.forEach(function (p, k) { cols[k % nCols].appendChild(tarjeta(p, k)); });
   }
-  /* Se quita sola al terminar el 23 de diciembre, hora de Colombia. */
+  /* Se quita sola al terminar el 19 de diciembre, hora de Colombia. */
   (function () {
     var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    $('#franja').hidden = !(hoy >= '2026-12-01' && hoy <= '2026-12-23');
+    $('#franja').hidden = !(hoy >= '2026-12-01' && hoy <= '2026-12-19');
   })();
   function portada() {
     var con = productos.filter(function (p) { return p.disponible && p.foto; })[0] || productos.filter(function (p) { return p.foto; })[0];
@@ -305,8 +310,9 @@
     fijarHash('#p=' + p.id);
     var precioEl = h('p', { class: 'precio', text: '' }), dispEl = h('p', { class: 'aclara', text: '' });
     vaciar(cuerpo);
+    function materialElegido() { return selMat ? selMat.value : p.materiales.length ? p.materiales[0].nombre : ''; }
     function actual() {
-      var mat = selMat ? selMat.value : '', col = selCol ? selCol.value : '';
+      var mat = materialElegido(), col = selCol ? selCol.value : '';
       precioEl.textContent = COP.format(precioDe(p, mat));
       dispEl.textContent = hayExistencia(p, mat, col) ? 'Disponible ahora.' : 'Se imprime a pedido. Te confirmamos el tiempo de entrega por WhatsApp.';
     }
@@ -319,7 +325,7 @@
         colWrap.appendChild(h('div', { class: 'campo' }, [h('label', { for: 'dp-col', text: 'Color' }), selCol]));
       } else {
         selCol = null;
-        colWrap.appendChild(h('p', { class: 'aclara', text: p.materiales.length ? 'El color lo definimos contigo por WhatsApp.' : 'El material y el color los definimos contigo por WhatsApp.' }));
+        colWrap.appendChild(h('p', { class: 'aclara', text: p.materiales.length ? 'El color lo definimos contigo por WhatsApp.' : 'El color lo definimos contigo por WhatsApp.' }));
       }
       actual();
     }
@@ -327,7 +333,7 @@
     info.appendChild(precioEl);
     if (p.medidas) info.appendChild(h('p', { class: 'medidas', text: 'Medidas: ' + p.medidas }));
     if (p.descripcion) info.appendChild(h('p', { class: 'desc', text: p.descripcion }));
-    if (p.materiales.length) {
+    if (p.materiales.length > 1) {
       selMat = h('select', { id: 'dp-mat' }, p.materiales.map(function (m) { return h('option', { value: m.nombre, text: m.nombre }); }));
       selMat.addEventListener('change', pintarColores);
       info.appendChild(h('div', { class: 'campo' }, [h('label', { for: 'dp-mat', text: 'Material' }), selMat]));
@@ -342,7 +348,7 @@
     var agregar = h('button', { class: 'btn', type: 'button', text: 'Agregar al pedido' });
     cancelar.addEventListener('click', function () { cerrar(dlg); });
     agregar.addEventListener('click', function () {
-      agregarItem({ id: p.id, material: selMat ? selMat.value : '', color: selCol ? selCol.value : '', nota: texto(nota.value, 200), cantidad: Math.round(numero(cant.value, 1, 99, 1)) });
+      agregarItem({ id: p.id, material: materialElegido(), color: selCol ? selCol.value : '', nota: texto(nota.value, 200), cantidad: Math.round(numero(cant.value, 1, 99, 1)) });
       cerrar(dlg); avisar(p.nombre + ' agregado al pedido');
     });
     info.appendChild(h('div', { class: 'fila' }, [cancelar, agregar]));
