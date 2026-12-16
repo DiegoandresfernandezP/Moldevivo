@@ -144,3 +144,25 @@ textarea{min-height:84px;resize:vertical}
 .mini[aria-pressed="true"]{border-color:var(--verde);outline:2px solid var(--verde);outline-offset:1px}
 .mini-video{font:600 12px var(--fuente-texto);color:var(--bosque)}
 .enlace-pdf{margin:-8px 0 20px;font-size:15px}.enlace-pdf a{font-weight:600;color:var(--verde)}
+
+/* buscador, idea y datos del pedido */
+.buscador{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.buscador input{flex:1 1 240px;min-width:0;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid #b9c0ba;background:#fff;color:var(--bosque);font:400 16px var(--fuente-texto)}
+.idea{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px;padding:22px;border-radius:16px;background:var(--menta)}
+.idea p{margin:6px 0 0}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:14px}
+.datos .campo{min-width:0}
+.datos .campo:last-child{grid-column:1/-1}
+.datos input{width:100%;min-width:0;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid #b9c0ba;background:#fff;font:400 16px var(--fuente-texto)}
+.falta{color:#9a3412;font-weight:600}
+.falta:empty{display:none}
+@media(max-width:600px){
+  #grilla.grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grilla>.estado{grid-column:1/-1}
+  .tarjeta-in{padding:10px}
+  .tarjeta h3{font-size:15px;overflow-wrap:anywhere}
+  .tarjeta .precio{font-size:18px}
+  .tarjeta .btn{padding:0 6px;font-size:14px;min-height:44px;width:100%}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}
+  .filtros .chip{flex-shrink:0}
+}

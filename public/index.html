@@ -34,7 +34,7 @@
     <nav aria-label="Principal">
       <a href="#catalogo">Catálogo</a>
       <a href="#como-pedir">Cómo pedir</a>
-      <a href="#videos">Videos</a>
+      <a href="#videos" id="nav-videos" hidden>Videos</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -61,9 +61,13 @@
     <div class="wrap">
       <h2 id="h-cat">Catálogo</h2>
       <p id="aviso-ejemplo" class="aviso" hidden>Estamos preparando el catálogo. Estos son productos de ejemplo.</p>
+      <div class="buscador"><input id="buscar" type="search" placeholder="Buscar: ángel, pesebre, oficina…" aria-label="Buscar en el catálogo" autocomplete="off">
+        <button id="solo-ya" class="chip" type="button" aria-pressed="false">Para entregar ya</button></div>
       <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
       <p class="enlace-pdf"><a id="lnk-pdf" href="catalogo.html">Descargar este catálogo en PDF</a></p>
       <div id="grilla" class="grilla"><p class="estado">Cargando catálogo…</p></div>
+      <div class="idea"><div><h3>¿No ves lo que buscas?</h3><p>Cuéntanos tu idea o envíanos una foto y te la cotizamos.</p></div>
+        <a class="btn" id="idea-wa" href="#contacto" target="_blank" rel="noopener noreferrer">Cotizar mi idea</a></div>
       <noscript><p class="estado">Para ver el catálogo y armar tu pedido necesitas activar JavaScript en tu navegador.</p></noscript>
     </div>
   </section>
@@ -80,7 +84,7 @@
     </div>
   </section>
 
-  <section id="videos" class="band dark" aria-labelledby="h-vid">
+  <section id="videos" class="band dark" aria-labelledby="h-vid" hidden>
     <div class="wrap">
       <h2 id="h-vid">Videos</h2>
       <p class="lead">Mira cómo imprimimos y cómo quedan las piezas.</p>

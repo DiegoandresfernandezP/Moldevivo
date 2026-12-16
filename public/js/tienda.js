@@ -11,7 +11,8 @@
   var COP = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
   var CLAVE = 'mv-pedido-v1';
   var cfg = { whatsapp: null, instagram: null, tiktok: null, youtube: null, videos: [] };
-  var productos = [], porId = {}, categoria = 'Todo';
+  var productos = [], porId = {}, categoria = 'Todo', busqueda = '', soloYa = false;
+  var cliente = { nombre: '', apellido: '', lugar: '' };
   var pedido = { codigo: null, items: [] };
 
   /* ---------- utilidades ---------- */
@@ -173,15 +174,21 @@
       l.push((i + 1) + '. ' + p.nombre + (o ? ' (' + o + ')' : '') + ', cantidad ' + it.cantidad + ', ' + COP.format(precioDe(p, it.material) * it.cantidad));
       if (it.nota) l.push('   Nota: ' + it.nota);
     });
-    l.push('', 'Total estimado: ' + COP.format(total()), '¿Me confirmas el precio final y el tiempo de entrega?');
+    l.push('', 'Total estimado: ' + COP.format(total()));
+    var quien = texto(cliente.nombre + ' ' + cliente.apellido, 100), donde = texto(cliente.lugar, 100);
+    if (quien) l.push('Nombre: ' + quien);
+    if (donde) l.push('Entrega en: ' + donde);
+    l.push( '¿Me confirmas el precio final y el tiempo de entrega?');
     return l.join('\n');
   }
 
   /* ---------- catálogo ---------- */
+  function rango(c) { return c === 'Todo' ? 0 : norm(c) === 'promos del mes' ? 1 : 2; }
   function renderFiltros() {
     var cont = $('#filtros'), cats = ['Todo'];
     productos.forEach(function (p) { if (cats.indexOf(p.categoria) < 0) cats.push(p.categoria); });
     vaciar(cont);
+    cats.sort(function (a, b) { return rango(a) - rango(b); });
     cont.hidden = cats.length <= 2;
     cats.forEach(function (c) {
       var b = h('button', { class: 'chip', type: 'button', 'aria-pressed': String(c === categoria), text: c });
@@ -207,10 +214,15 @@
     ])]);
   }
   function renderGrilla() {
-    var g = $('#grilla'), lista = productos.filter(function (p) { return categoria === 'Todo' || p.categoria === categoria; });
+    var g = $('#grilla'), lista = productos.filter(function (p) {
+      if (categoria !== 'Todo' && p.categoria !== categoria) return false;
+      if (soloYa && !p.disponible) return false;
+      var t = norm(p.nombre + ' ' + p.categoria + ' ' + p.descripcion);
+      return norm(busqueda).split(/\s+/).every(function (w) { return t.indexOf(w) >= 0; });
+    });
     vaciar(g);
     var pdf = $('#lnk-pdf'); if (pdf) pdf.href = 'catalogo.html' + hashCategoria();
-    if (!lista.length) { g.appendChild(h('p', { class: 'estado', text: 'No hay productos en esta categoría.' })); return; }
+    if (!lista.length) { g.appendChild(h('p', { class: 'estado', text: busqueda || soloYa ? 'No encontramos nada así. Prueba con otra palabra o escríbenos por WhatsApp.' : 'No hay productos en esta categoría.' })); return; }
     lista.forEach(function (p) { g.appendChild(tarjeta(p)); });
   }
 
@@ -326,11 +338,27 @@
     });
     c.appendChild(h('div', { class: 'total' }, [h('span', { text: 'Total estimado' }), h('span', { text: COP.format(total()) })]));
     c.appendChild(h('p', { class: 'aclara', text: 'Te confirmamos el precio final y el tiempo de entrega por WhatsApp.' }));
+    var error = h('p', { class: 'aclara falta', role: 'alert', text: '' }), botonWA = null;
+    function campo(clave, rotulo, ejemplo) {
+      var i = h('input', { id: 'dpe-' + clave, type: 'text', maxlength: '60', placeholder: ejemplo });
+      i.value = cliente[clave];
+      i.addEventListener('input', function () { cliente[clave] = i.value; error.textContent = ''; if (botonWA) botonWA.href = enlaceWA(mensaje()); });
+      return h('div', { class: 'campo' }, [h('label', { for: 'dpe-' + clave, text: rotulo }), i]);
+    }
+    c.appendChild(h('div', { class: 'datos' }, [campo('nombre', 'Nombre', ''), campo('apellido', 'Apellido', ''), campo('lugar', 'Barrio o ciudad (opcional)', '')]));
+    c.appendChild(error);
     var enlace = cfg.whatsapp ? enlaceWA(mensaje()) : null;
     if (enlace && enlace.length > 1900) {
       c.appendChild(h('p', { class: 'aclara', text: 'Tu pedido es muy largo para un solo mensaje. Quita algunas piezas y envíalas en otro pedido.' }));
     } else if (enlace) {
-      c.appendChild(h('a', { class: 'btn', href: enlace, target: '_blank', rel: 'noopener noreferrer', text: 'Enviar pedido por WhatsApp' }));
+      botonWA = h('a', { class: 'btn', href: enlace, target: '_blank', rel: 'noopener noreferrer', text: 'Enviar pedido por WhatsApp' });
+      botonWA.addEventListener('click', function (e) {
+        var falta = !cliente.nombre.trim() ? 'nombre' : !cliente.apellido.trim() ? 'apellido' : '';
+        if (falta) { e.preventDefault(); error.textContent = 'Escribe tu ' + falta + ' para saber de quién es el pedido.'; $('#dpe-' + falta).focus(); return; }
+        botonWA.href = enlaceWA(mensaje());
+        if (botonWA.href.length > 1900) { e.preventDefault(); error.textContent = 'Tu pedido es muy largo para un solo mensaje. Quita algunas piezas y envíalas en otro pedido.'; }
+      });
+      c.appendChild(botonWA);
     } else {
       c.appendChild(h('p', { class: 'aclara', text: 'El envío por WhatsApp no está disponible en este momento.' }));
     }
@@ -386,6 +414,7 @@
       var d = videoDe(v.url);
       if (d) { cont.appendChild(fachada({ d: d, titulo: v.titulo })); vistos++; }
     });
+    $('#videos').hidden = $('#nav-videos').hidden = !vistos;
     if (!vistos) cont.appendChild(h('p', { class: 'lead', text: 'Muy pronto subiremos videos aquí. Mientras tanto, míralos en nuestras redes.' }));
   }
 
@@ -399,6 +428,8 @@
     var wa = cfg.whatsapp ? enlaceWA('Hola Molde Vivo, quiero hacer una consulta.') : null;
     if (wa) { $('#wa-hero').href = wa; $('#wa-hero').target = '_blank'; $('#wa-hero').rel = 'noopener noreferrer'; $('#con-wa').href = wa; }
     else { $('#wa-hero').hidden = true; $('#con-wa').hidden = true; }
+    if (cfg.whatsapp) $('#idea-wa').href = enlaceWA('Hola Molde Vivo, tengo una idea para imprimir en 3D. Te cuento: ');
+    else $('#idea-wa').hidden = true;
     enlace('#vid-ig', cfg.instagram, 'Ver en Instagram'); enlace('#vid-tt', cfg.tiktok, 'Ver en TikTok'); enlace('#vid-yt', cfg.youtube, 'Ver en YouTube');
     enlace('#con-ig', cfg.instagram, 'Instagram'); enlace('#con-tt', cfg.tiktok, 'TikTok'); enlace('#con-yt', cfg.youtube, 'YouTube');
     renderVideos();
@@ -413,6 +444,7 @@
       if (!lista) { var g = $('#grilla'); vaciar(g); g.appendChild(h('p', { class: 'estado', text: 'No pudimos cargar el catálogo. Escríbenos por WhatsApp y te lo enviamos.' })); return; }
       productos = lista.map(limpiarProducto).filter(Boolean);
       canonizar(productos);
+      productos.sort(function (a, b) { return rango(a.categoria) - rango(b.categoria); });
       productos.forEach(function (p) { porId[p.id] = p; });
       $('#aviso-ejemplo').hidden = !productos.some(function (p) { return p.ejemplo; });
       cargarPedido(); actualizarFab(); renderFiltros(); renderGrilla(); aplicarHash();
@@ -426,6 +458,8 @@
   });
   $('#dlg-producto').addEventListener('close', function () { vaciar($('#dp-cuerpo')); fijarHash(hashCategoria()); });
   window.addEventListener('hashchange', aplicarHash);
+  $('#buscar').addEventListener('input', function () { busqueda = this.value; renderGrilla(); });
+  $('#solo-ya').addEventListener('click', function () { soloYa = !soloYa; this.setAttribute('aria-pressed', String(soloYa)); renderGrilla(); });
   $('#fab').addEventListener('click', function () { renderPedido(); abrir($('#dlg-pedido')); });
   iniciar();
 })();
