@@ -198,3 +198,5 @@ textarea{min-height:84px;resize:vertical}
 .confianza b{color:var(--bosque);font:600 14px var(--fuente-titulos)}
 @media(prefers-reduced-motion:reduce){.grilla .tarjeta .media img{transition:none}}
 .grilla .tarjeta{font-family:var(--fuente-texto)}
+.franja{margin:0;max-width:none;padding:10px 12px;background:var(--bosque);color:var(--hueso);font-size:13px;font-weight:500;line-height:1.35;text-align:center}
+.franja b{color:#ff9d4d}

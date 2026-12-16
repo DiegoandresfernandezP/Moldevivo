@@ -257,6 +257,11 @@
     for (i = 0; i < nCols; i++) { cols.push(h('div', { class: 'col' })); g.appendChild(cols[i]); }
     lista.forEach(function (p, k) { cols[k % nCols].appendChild(tarjeta(p, k)); });
   }
+  /* Se quita sola al terminar el 23 de diciembre, hora de Colombia. */
+  (function () {
+    var hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    $('#franja').hidden = !(hoy >= '2026-12-01' && hoy <= '2026-12-23');
+  })();
   function portada() {
     var con = productos.filter(function (p) { return p.disponible && p.foto; })[0] || productos.filter(function (p) { return p.foto; })[0];
     if (con) { var img = $('#hero-foto'); img.src = con.foto; img.hidden = false; }
