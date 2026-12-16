@@ -156,13 +156,45 @@ textarea{min-height:84px;resize:vertical}
 .datos input{width:100%;min-width:0;min-height:46px;padding:0 12px;border-radius:10px;border:2px solid #b9c0ba;background:#fff;font:400 16px var(--fuente-texto)}
 .falta{color:#9a3412;font-weight:600}
 .falta:empty{display:none}
-@media(max-width:600px){
-  #grilla.grilla{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .grilla>.estado{grid-column:1/-1}
-  .tarjeta-in{padding:10px}
-  .tarjeta h3{font-size:15px;overflow-wrap:anywhere}
-  .tarjeta .precio{font-size:18px}
-  .tarjeta .btn{padding:0 6px;font-size:14px;min-height:44px;width:100%}
-  .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}
-  .filtros .chip{flex-shrink:0}
-}
+
+/* diseño 2026-12: portada con foto, círculos y vitrina */
+.portal{padding:16px clamp(16px,5vw,64px) 0}
+.portal-in{position:relative;max-width:1120px;margin:0 auto;height:clamp(380px,48vw,500px);border-radius:24px;overflow:hidden;background:var(--bosque);display:flex;align-items:flex-end}
+.portal-in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portal-txt{position:relative;width:100%;padding:22px clamp(20px,4vw,40px);background:rgba(15,24,19,.82);color:#fff}
+.portal-txt h1{font-weight:600;font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin-bottom:16px;max-width:20ch}
+.portal .acciones{margin:0;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px}
+.btn.btn-blanco{background:#fff;border-color:#fff;color:var(--bosque);border-radius:999px}
+.btn.btn-blanco.btn-borde{background:transparent;color:#fff}
+.band.cat-band{padding-top:18px}
+.buscador{margin-bottom:22px}
+.buscador input{width:100%;border:2px solid transparent;background:#eaede7}
+.circulos{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:4px;justify-content:safe center}
+.circulo{flex:0 0 76px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--bosque);font:600 13px/1.25 var(--fuente-texto);text-decoration:none;text-align:center;cursor:pointer}
+.circulo img,.circulo .cara{width:74px;height:74px;border-radius:999px;object-fit:cover;box-shadow:0 0 0 0 var(--verde);transition:box-shadow .15s}
+.circulo .cara{display:flex;align-items:center;justify-content:center;background:var(--menta);color:var(--verde);font:500 34px var(--fuente-titulos)}
+.circulo[aria-pressed="true"] img,.circulo[aria-pressed="true"] .cara{box-shadow:0 0 0 3px var(--verde)}
+#filtros.filtros{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px;margin:18px 0 16px}
+#filtros .chip{flex-shrink:0;border:2px solid transparent;background:#eaede7}
+#filtros .chip[aria-pressed="true"]{background:var(--bosque);color:#fff}
+#grilla.grilla{display:flex;gap:12px;align-items:flex-start}
+.grilla>.estado{flex:1}
+.grilla .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.grilla .tarjeta{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0;margin:0;border:0;border-radius:18px;background:none;box-shadow:none;color:var(--bosque);text-align:left;cursor:pointer;width:100%}
+.grilla .tarjeta .media{position:relative;display:block;width:100%;border-radius:18px;overflow:hidden;background:var(--menta);padding:0}
+.grilla .tarjeta .media.f0{aspect-ratio:3/4}
+.grilla .tarjeta .media.f1{aspect-ratio:1/1}
+.grilla .tarjeta .media.f2{aspect-ratio:4/5}
+.grilla .tarjeta .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.grilla .tarjeta:hover .media img{transform:scale(1.03)}
+.grilla .tarjeta .nombre{font-size:14px;line-height:1.3;padding:0 4px;overflow-wrap:anywhere}
+.grilla .tarjeta .precio{font:600 16px var(--fuente-titulos);color:var(--bosque);padding:0 4px;margin:0}
+.listo{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);background:#fff;color:var(--verde);font-size:11px;font-weight:600;line-height:1.2;padding:6px 10px;border-radius:999px}
+.enlace-pdf{margin:26px 0 0;text-align:center}
+.idea{background:var(--verde);color:#fff;border-radius:24px;padding:24px 20px}
+.idea h3{font-size:23px}
+.confianza{list-style:none;margin:0;padding:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;font-size:12px;line-height:1.35;color:#445249}
+.confianza li{display:flex;flex-direction:column;gap:3px}
+.confianza b{color:var(--bosque);font:600 14px var(--fuente-titulos)}
+@media(prefers-reduced-motion:reduce){.grilla .tarjeta .media img{transition:none}}
+.grilla .tarjeta{font-family:var(--fuente-texto)}

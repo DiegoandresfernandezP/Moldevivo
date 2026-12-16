@@ -41,33 +41,35 @@
 </header>
 
 <main id="inicio">
-  <section class="band hero" aria-labelledby="h-hero">
-    <div class="wrap hero-in">
-      <div class="hero-marca">
-        <span class="m print" data-capas="14" data-variante="boquilla" role="img" aria-label="Símbolo de Molde Vivo: una M hecha de capas, con la boquilla de una impresora 3D imprimiendo la última"><img class="m-fallback" src="img/marca-ilustrada-512.png" alt=""></span>
-      </div>
-      <div class="hero-txt">
+  <section class="portal" aria-labelledby="h-hero">
+    <div class="portal-in">
+      <img id="hero-foto" alt="" hidden>
+      <div class="portal-txt">
         <h1 id="h-hero">Hecho en capas, hecho para ti.</h1>
-        <p class="lead">Figuras y piezas impresas en 3D, en el material y el color que elijas. Arma tu pedido y lo confirmamos por WhatsApp.</p>
         <div class="acciones">
-          <a class="btn" href="#catalogo">Ver catálogo</a>
-          <a class="btn btn-sec" id="wa-hero" href="#contacto">Escribir por WhatsApp</a>
+          <a class="btn btn-blanco" id="hero-cta" href="#catalogo">Ver catálogo</a>
+          <a class="btn btn-blanco btn-borde" id="wa-hero" href="#contacto">WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="catalogo" class="band" aria-labelledby="h-cat">
+  <section id="catalogo" class="band cat-band" aria-labelledby="h-cat">
     <div class="wrap">
-      <h2 id="h-cat">Catálogo</h2>
+      <h2 id="h-cat" class="solo-lectores">Catálogo</h2>
       <p id="aviso-ejemplo" class="aviso" hidden>Estamos preparando el catálogo. Estos son productos de ejemplo.</p>
-      <div class="buscador"><input id="buscar" type="search" placeholder="Buscar: ángel, pesebre, oficina…" aria-label="Buscar en el catálogo" autocomplete="off">
-        <button id="solo-ya" class="chip" type="button" aria-pressed="false">Para entregar ya</button></div>
-      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
-      <p class="enlace-pdf"><a id="lnk-pdf" href="catalogo.html">Descargar este catálogo en PDF</a></p>
+      <div class="buscador"><input id="buscar" type="search" placeholder="Buscar pesebres, ángeles, calendarios" aria-label="Buscar en el catálogo" autocomplete="off"></div>
+      <nav id="circulos" class="circulos" aria-label="Categorías"></nav>
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar el catálogo"></div>
       <div id="grilla" class="grilla"><p class="estado">Cargando catálogo…</p></div>
-      <div class="idea"><div><h3>¿No ves lo que buscas?</h3><p>Cuéntanos tu idea o envíanos una foto y te la cotizamos.</p></div>
-        <a class="btn" id="idea-wa" href="#contacto" target="_blank" rel="noopener noreferrer">Cotizar mi idea</a></div>
+      <p class="enlace-pdf"><a id="lnk-pdf" href="catalogo.html">Descargar este catálogo en PDF</a></p>
+      <div class="idea" id="idea"><div><h3>¿Tienes una idea? Te la imprimimos</h3><p>Mándanos una foto o cuéntanos qué necesitas.</p></div>
+        <a class="btn btn-blanco" id="idea-wa" href="#contacto" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a></div>
+      <ul class="confianza">
+        <li><b>Hecho en Bogotá</b>por nosotros</li>
+        <li><b>Pagas por Bre-B</b>con tu código de pedido</li>
+        <li><b>Te confirmamos</b>por WhatsApp</li>
+      </ul>
       <noscript><p class="estado">Para ver el catálogo y armar tu pedido necesitas activar JavaScript en tu navegador.</p></noscript>
     </div>
   </section>
