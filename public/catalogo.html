@@ -18,6 +18,7 @@
     <p>Elige qué incluir y pulsa el botón. En la ventana de impresión escoge <b>Guardar como PDF</b>, tamaño A4, y activa <b>Gráficos de fondo</b> si tu navegador lo ofrece.</p>
     <div class="ctl-fila">
       <label>Colección<select id="sel-cat"></select></label>
+      <label>Precios<select id="sel-precios"><option value="si">Con precios</option><option value="no">Sin precios</option></select></label>
       <label class="marca"><input type="checkbox" id="solo-fotos" checked><span>Solo diseños con foto</span></label>
       <button class="btn" id="imprimir" type="button">Guardar como PDF</button>
       <a class="btn btn-sec" href="index.html">Volver a la tienda</a>
@@ -26,7 +27,6 @@
   </div>
 </section>
 <main class="pdf-doc" id="doc"><p class="estado">Cargando catálogo…</p></main>
-<div class="pie-pdf" id="pie"></div>
 <script src="js/marca.js"></script>
 <script src="js/catalogo.js"></script>
 </body>

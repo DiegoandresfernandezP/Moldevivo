@@ -57,41 +57,71 @@
   }
   function fijarHash(v) { try { window.history.replaceState(null, '', window.location.pathname + window.location.search + v); } catch (e) { /* sin historial */ } }
 
-  function ficha(p) {
+  function ficha(p, conPrecios) {
     var foto = h('div', { class: 'foto' });
-    if (p.fotos.length) foto.appendChild(h('img', { src: p.fotos[0], alt: p.nombre, width: '800', height: '600' }));
+    if (p.fotos.length) foto.appendChild(h('img', { src: p.fotos[0], alt: p.nombre }));
     else { var m = h('span', { class: 'm', 'data-capas': '11', 'aria-hidden': 'true' }); foto.appendChild(m); window.MoldeVivo.dibujarMarca(m); }
-    var cuerpo = h('div', { class: 'cuerpo' }, [h('h4', { text: p.nombre }), h('p', { class: 'precio', text: textoPrecio(p) })]);
-    var det = [];
-    if (p.medidas) det.push('Medidas: ' + p.medidas);
-    if (det.length) cuerpo.appendChild(h('p', { class: 'det', text: det.join('. ') + '.' }));
-    if (p.descripcion) cuerpo.appendChild(h('p', { class: 'desc', text: p.descripcion }));
-    cuerpo.appendChild(h('span', { class: 'estado-ficha' + (p.disponible ? ' ok' : ''), text: p.disponible ? 'Disponible' : 'Se imprime a pedido' }));
-    return h('article', { class: 'ficha-pdf' }, [foto, cuerpo]);
+    if (p.disponible) foto.appendChild(h('span', { class: 'listo', text: 'Listo para entregar' }));
+    return h('article', { class: 'ficha-pdf' }, [foto, h('h4', { text: p.nombre }), conPrecios ? h('p', { class: 'precio', text: textoPrecio(p) }) : null]);
+  }
+  function hoyColombia() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function fechaLarga(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    return new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+  }
+
+  function portada(lista, cat, tel, sitio) {
+    var hoy = hoyColombia(), mes = hoy.slice(5, 7);
+    var conFoto = lista.filter(function (p) { return p.fotos.length; });
+    var mejor = conFoto.filter(function (p) { return p.disponible; })[0] || conFoto[0];
+    var titulo = cat || (mes === '11' || mes === '12' ? 'Navidad, hecha capa por capa' : 'Hecho en capas, hecho para ti');
+    var izq = h('div', {}, []);
+    if (hoy >= '2026-12-01' && hoy <= '2026-12-19') izq.appendChild(h('p', {}, ['Pedidos hasta el ', h('b', { text: '19 de diciembre' })]));
+    if (tel) izq.appendChild(h('p', { text: 'WhatsApp ' + tel }));
+    var f = fechaLarga(fecha);
+    if (f) izq.appendChild(h('p', { text: 'Actualizado el ' + f }));
+    return h('section', { class: 'hoja portada' }, [
+      mejor ? h('img', { class: 'fondo', src: mejor.fotos[0], alt: mejor.nombre }) : null,
+      h('div', { class: 'logo' }, [h('img', { src: 'img/logo-horizontal.png', alt: 'Molde Vivo' })]),
+      h('div', { class: 'panel' }, [
+        h('p', { class: 'ceja', text: 'CATÁLOGO ' + hoy.slice(0, 4) }),
+        h('h2', { text: titulo }),
+        h('div', { class: 'datos' }, [izq, h('p', { class: 'sitio', text: sitio })])
+      ])
+    ]);
   }
 
   function render() {
     var cat = $('#sel-cat').value, solo = $('#solo-fotos').checked, doc = $('#doc');
+    var conPrecios = $('#sel-precios').value !== 'no';
     var lista = productos.filter(function (p) { return (!cat || p.categoria === cat) && (!solo || p.fotos.length); });
     var tel = telefono(cfg.whatsapp), sitio = window.location.host || 'moldevivo';
     doc.textContent = '';
-    var mk = h('span', { class: 'm', 'data-capas': '14', 'data-variante': 'boquilla', role: 'img', 'aria-label': 'Símbolo de Molde Vivo' });
-    var portada = h('header', { class: 'portada' }, [mk, h('h2', { text: cat ? 'Colección ' + cat : 'Catálogo' }), h('p', { class: 'sub', text: 'Molde Vivo. Hecho en capas, hecho para ti.' }), h('p', { class: 'dato', text: 'Figuras y piezas impresas en 3D, en el color que elijas.' })]);
-    if (tel) portada.appendChild(h('p', { class: 'dato', text: 'Pedidos por WhatsApp: ' + tel }));
-    if (window.location.host) portada.appendChild(h('p', { class: 'dato', text: 'Catálogo completo en ' + sitio }));
-    if (fecha) portada.appendChild(h('p', { class: 'dato', text: 'Actualizado: ' + fecha }));
-    doc.appendChild(portada); window.MoldeVivo.dibujarMarca(mk);
-    if (!lista.length) doc.appendChild(h('p', { class: 'estado', text: 'No hay diseños con estos filtros. Prueba desmarcando "Solo diseños con foto".' }));
-    var grupos = [], porCat = {};
-    lista.forEach(function (p) { if (!porCat[p.categoria]) { porCat[p.categoria] = []; grupos.push(p.categoria); } porCat[p.categoria].push(p); });
-    grupos.forEach(function (g) {
-      var rej = h('div', { class: 'rejilla' }, porCat[g].map(ficha));
-      doc.appendChild(h('section', { class: 'grupo' }, [cat ? null : h('h3', { text: g }), rej]));
-    });
     $('#info').textContent = 'Incluye ' + lista.length + ' de ' + productos.length + ' diseños.';
-    var pie = $('#pie'); pie.textContent = '';
-    pie.appendChild(h('span', { text: 'Molde Vivo. Hecho en capas, hecho para ti.' }));
-    pie.appendChild(h('span', { text: (tel ? 'WhatsApp ' + tel + '. ' : '') + sitio }));
+    document.title = 'Catálogo Molde Vivo' + (cat ? ' ' + cat : '') + (conPrecios ? '' : ' sin precios');
+    if (!lista.length) { doc.appendChild(h('p', { class: 'estado', text: 'No hay diseños con estos filtros. Prueba desmarcando "Solo diseños con foto".' })); return; }
+    doc.appendChild(portada(lista, cat, tel, sitio));
+    var grupos = [], porCat = {}, otros = [];
+    lista.forEach(function (p) { if (!porCat[p.categoria]) { porCat[p.categoria] = []; grupos.push(p.categoria); } porCat[p.categoria].push(p); });
+    /* Las colecciones de uno o dos diseños se juntan al final para no dejar hojas casi vacías. */
+    if (!cat) grupos = grupos.filter(function (g) {
+      if (porCat[g].length > 2) return true;
+      otros = otros.concat(porCat[g]); return false;
+    });
+    if (otros.length) { porCat['Otros diseños'] = (porCat['Otros diseños'] || []).concat(otros); if (grupos.indexOf('Otros diseños') < 0) grupos.push('Otros diseños'); }
+    var n = 1;
+    grupos.forEach(function (g) {
+      for (var i = 0; i < porCat[g].length; i += 6) {
+        n++;
+        doc.appendChild(h('section', { class: 'hoja interior' }, [
+          h('header', {}, [h('h3', { text: g }), h('span', { text: 'Lo que no dice “Listo” se imprime a pedido' })]),
+          h('div', { class: 'rejilla' }, porCat[g].slice(i, i + 6).map(function (p) { return ficha(p, conPrecios); })),
+          h('footer', {}, [h('b', { text: 'Pide por WhatsApp' + (tel ? ' · ' + tel : '') }), h('span', { text: sitio }), h('span', { text: (n < 10 ? '0' : '') + n })])
+        ]));
+      }
+    });
   }
 
   function iniciar() {
@@ -112,6 +142,7 @@
       if (m) { try { v = decodeURIComponent(m[1]); } catch (e) { v = ''; } cats.forEach(function (c) { if (norm(c) === norm(v)) sel.value = c; }); }
       sel.addEventListener('change', function () { fijarHash(sel.value ? '#cat=' + encodeURIComponent(sel.value) : ''); render(); });
       $('#solo-fotos').addEventListener('change', render);
+      $('#sel-precios').addEventListener('change', render);
       $('#imprimir').addEventListener('click', function () { window.print(); });
       render();
     }).catch(function () { $('#doc').textContent = ''; $('#doc').appendChild(h('p', { class: 'estado', text: 'No pudimos cargar el catálogo. Intenta de nuevo en un momento.' })); });
